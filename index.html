@@ -5,8 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fish</title>
 
-    <!-- [AI-Generated: MAI-Code-1.1-Flash | 2026-10-21] -->
-    <!-- Intent: Create a minimal fish illustration using one circle and one triangle -->
+
+    <!-- [AI-Assisted: MAI-Code-1.1-Flash | 2026-11-15] -->
     <style>
         body {
             margin: 0;
@@ -17,13 +17,26 @@
             font-family: sans-serif;
         }
 
+        .fish-scene {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            width: min(80vw, 620px);
+            min-height: 200px;
+            gap: 12px;
+            padding: 20px;
+        }
+
         .fish {
-            position: location;
+            position: relative;
             width: 220px;
             height: 120px;
             display: flex;
             align-items: center;
             justify-content: center;
+            transform-origin: center;
+            transition: transform 0.15s ease;
         }
 
         .fish-body {
@@ -32,7 +45,7 @@
             background: #0199ff;
             border-radius: 50%;
             position: relative;
-            left: 18px;
+            left: -8px;
             z-index: 1;
         }
 
@@ -43,33 +56,88 @@
             border-bottom: 50px solid transparent;
             border-left: 70px solid #0199ff;
             position: relative;
-            right: 12px;
+            right: 0;
+            margin-right: -10px;
             z-index: 0;
+        }
+
+        .fish-body,
+        .fish-tail {
+            transition: background-color 0.15s ease;
         }
     </style>
 </head>
 
 <body>
-    <!-- Fish composed of one circular body and one triangular tail -->
-    <div class="fish" aria-label="Fish made of one circle and one triangle">
-        <div class="fish-tail"></div>
-        <div class="fish-body"></div>
-    </div>
-    
-    <!-- Controls for changing visual properties such as color, scale, position, and amount -->
+    <div id="fish-scene" class="fish-scene" aria-label="Fish school"></div>
+
     <section class="controls">
         <label for="color">color</label>
-        <input type="range" id="color" min="1" max="200" step="1" value="color">
+        <input type="range" id="color" min="1" max="200" step="1" value="120">
 
         <label for="scale">scale</label>
-        <input type="range" id="scale" min=".05" max="5" step=".1" value="scale">
-
-        <label for="location">location</label>
-        <input type="range" id="location" min="1" max="400" step="10" value="location">
+        <input type="range" id="scale" min="0.5" max="2.5" step="0.1" value="1">
 
         <label for="amount">amount</label>
-        <input type="range" id="amount" min="1" max="400" step="10" value="amount">
+        <input type="range" id="amount" min="1" max="20" step="1" value="6">
     </section>
+
+  
+    <script>
+        const fishScene = document.getElementById('fish-scene');
+        const scaleInput = document.getElementById('scale');
+        const colorInput = document.getElementById('color');
+        const amountInput = document.getElementById('amount');
+
+        function createFish() {
+            const fish = document.createElement('div');
+            fish.className = 'fish';
+            fish.setAttribute('aria-label', 'Fish made of one circle and one triangle');
+            fish.innerHTML = '<div class="fish-tail"></div><div class="fish-body"></div>';
+            return fish;
+        }
+
+        function updateFishScale() {
+            const scaleValue = Number(scaleInput.value);
+            document.querySelectorAll('.fish').forEach((fish) => {
+                fish.style.transform = `scale(${scaleValue})`;
+            });
+        }
+
+        function updateFishColor() {
+            const hue = Number(colorInput.value);
+            const color = `hsl(${hue}, 85%, 50%)`;
+            document.querySelectorAll('.fish-body').forEach((body) => {
+                body.style.background = color;
+            });
+            document.querySelectorAll('.fish-tail').forEach((tail) => {
+                tail.style.borderLeftColor = color;
+            });
+        }
+
+        function updateFishAmount() {
+            const amount = Number(amountInput.value);
+            fishScene.innerHTML = '';
+
+            for (let i = 0; i < amount; i++) {
+                const fish = createFish();
+                const randomX = Math.random() * 220 - 110;
+                const randomY = Math.random() * 120 - 60;
+                fish.style.left = `${randomX}px`;
+                fish.style.top = `${randomY}px`;
+                fishScene.appendChild(fish);
+            }
+
+            updateFishScale();
+            updateFishColor();
+        }
+
+        scaleInput.addEventListener('input', updateFishScale);
+        colorInput.addEventListener('input', updateFishColor);
+        amountInput.addEventListener('input', updateFishAmount);
+
+        updateFishAmount();
+    </script>
 </body>
 </html>
 
